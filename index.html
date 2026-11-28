@@ -2,146 +2,810 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Find trusted home and property service professionals in Mumbai. Explore interior designers, electricians, plumbers, contractors and more.">
-    <title>HomePro Mumbai | Home & Property Services</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover home and property service professionals in Mumbai with HomePro Mumbai.">
+<title>HomePro Mumbai | Find Home Service Professionals</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202b3c;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+.header {
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    text-decoration: none;
+    color: #172b4d;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #ef8b28;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ef8b28;
+}
+
+.nav-button, .primary-button {
+    background: #ef8b28;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(120deg, #122747, #234b72);
+    color: white;
+    padding: 95px 0 85px;
+    text-align: center;
+}
+
+.tagline {
+    color: #ef9a42;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    max-width: 850px;
+    margin: 0 auto 20px;
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #dce6f2;
+    font-size: 17px;
+}
+
+.search-box {
+    max-width: 720px;
+    margin: auto;
+    background: white;
+    padding: 8px;
+    border-radius: 9px;
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.search-box button {
+    background: #ef8b28;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 0 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.location-text {
+    margin-top: 18px;
+    color: #dce6f2;
+    font-size: 13px;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #667085;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e7ebf0;
+    border-radius: 12px;
+    padding: 25px 12px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 30px;
+    transition: 0.2s;
+}
+
+.category-card span {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #344054;
+    margin-top: 12px;
+}
+
+.category-card:hover {
+    border-color: #ef8b28;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+}
+
+.listings-section {
+    background: #f6f8fb;
+}
+
+.listing-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    justify-content: flex-end;
+}
+
+.listing-controls select {
+    padding: 12px;
+    border: 1px solid #d9dfe8;
+    border-radius: 7px;
+    background: white;
+    min-width: 180px;
+}
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.listing-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e8edf2;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.listing-card h3 {
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.listing-card p {
+    color: #667085;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.listing-card .category-label {
+    color: #d97706;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.listing-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.listing-actions a {
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.call-link {
+    background: #e7f7ee;
+    color: #16834a;
+}
+
+.map-link {
+    background: #edf3ff;
+    color: #2457a7;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    padding: 45px 20px;
+    color: #667085;
+}
+
+.about-section {
+    text-align: center;
+}
+
+.about-section .section-heading {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-section {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.contact-section p {
+    color: #dce6f2;
+    margin-bottom: 22px;
+}
+
+.contact-button {
+    display: inline-block;
+    background: #ef8b28;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.footer {
+    background: #101e34;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.footer p {
+    color: #c3ccda;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+@media(max-width: 850px) {
+    nav {
+        gap: 12px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .listing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        padding: 14px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-controls {
+        flex-direction: column;
+    }
+
+    .listing-controls select {
+        width: 100%;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <header class="header">
-        <div class="container navbar">
-            <a href="#" class="logo">Home<span>Pro</span></a>
+    
+<!-- HEADER -->
+<header class="header">
+    <div class="container navbar">
+        <a href="#home" class="logo">Home<span>Pro</span></a>
 
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#categories">Categories</a>
-                <a href="#listings">Find Professionals</a>
-                <a href="#about">About</a>
-            </nav>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#listings">Businesses</a>
+            <a href="#about">About</a>
+        </nav>
 
-            <a href="#contact" class="nav-button">List Your Business</a>
+        <a href="#contact" class="nav-button">List Your Business</a>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="container">
+        <p class="tagline">MUMBAI'S HOME & PROPERTY DIRECTORY</p>
+
+        <h1>Find the Right Professionals for Your Home</h1>
+
+        <p class="hero-description">
+            Discover trusted local professionals for interior design,
+            construction, repairs, renovation and home improvement.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search service, category or business..."
+            >
+            <button id="searchButton">Search</button>
         </div>
-    </header>
 
-    <main>
-        <section class="hero" id="home">
-            <div class="container hero-content">
-                <p class="tagline">MUMBAI HOME SERVICE DIRECTORY</p>
-                <h1>Find the Right Professionals for Your Home</h1>
-                <p class="hero-description">
-                    Discover local interior designers, contractors,
-                    electricians, plumbers and other home service experts.
+        <p class="location-text">
+            Explore home services across Mumbai and nearby areas
+        </p>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="container">
+        <div class="section-heading">
+            <p class="tagline">EXPLORE OUR DIRECTORY</p>
+            <h2>Browse Service Categories</h2>
+            <p>Find the right professional for every home requirement.</p>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+
+            <button class="category-card" data-category="Interior Designers">
+                🏠<span>Interior Designers</span>
+            </button>
+
+            <button class="category-card" data-category="Architects">
+                📐<span>Architects</span>
+            </button>
+
+            <button class="category-card" data-category="Civil Contractors">
+                🏗️<span>Civil Contractors & Builders</span>
+            </button>
+
+            <button class="category-card" data-category="Modular Kitchen & Furniture">
+                🪑<span>Modular Kitchen & Furniture</span>
+            </button>
+
+            <button class="category-card" data-category="Electricians">
+                💡<span>Electricians</span>
+            </button>
+
+            <button class="category-card" data-category="Plumbers">
+                🔧<span>Plumbers</span>
+            </button>
+
+            <button class="category-card" data-category="Waterproofing">
+                🏢<span>Waterproofing Contractors</span>
+            </button>
+
+            <button class="category-card" data-category="Painting Contractors">
+                🎨<span>Painting Contractors</span>
+            </button>
+
+            <button class="category-card" data-category="CCTV & Security">
+                📹<span>CCTV & Security</span>
+            </button>
+
+            <button class="category-card" data-category="AC & Appliance Repair">
+                ❄️<span>AC & Appliance Repair</span>
+            </button>
+
+            <button class="category-card" data-category="Cleaning & Pest Control">
+                🧹<span>Cleaning & Pest Control</span>
+            </button>
+
+            <button class="category-card" data-category="Solar Panel Installers">
+                ☀️<span>Solar Panel Installers</span>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<!-- BUSINESS LISTINGS -->
+<section class="section listings-section" id="listings">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="tagline">DISCOVER LOCAL BUSINESSES</p>
+            <h2>Find Home Service Professionals</h2>
+            <p>
+                Search and explore professionals by service category.
+            </p>
+        </div>
+
+        <div class="listing-controls">
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Interior Designers">Interior Designers</option>
+                <option value="Architects">Architects</option>
+                <option value="Civil Contractors">Civil Contractors & Builders</option>
+                <option value="Modular Kitchen & Furniture">Modular Kitchen & Furniture</option>
+                <option value="Electricians">Electricians</option>
+                <option value="Plumbers">Plumbers</option>
+                <option value="Waterproofing">Waterproofing Contractors</option>
+                <option value="Painting Contractors">Painting Contractors</option>
+                <option value="CCTV & Security">CCTV & Security</option>
+                <option value="AC & Appliance Repair">AC & Appliance Repair</option>
+                <option value="Cleaning & Pest Control">Cleaning & Pest Control</option>
+                <option value="Solar Panel Installers">Solar Panel Installers</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="default">Sort: Default</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+        <div class="listing-grid" id="listingGrid">
+
+            <div class="empty-state">
+                <h3>Business Listings Coming Soon</h3>
+                <p>
+                    We are preparing our local business directory.
+                    Business details will be added category-wise.
                 </p>
-
-                <div class="search-box">
-                    <input type="text" id="searchInput"
-                        placeholder="Search services or business name...">
-                    <button id="searchButton">Search</button>
-                </div>
-
-                <p class="location-text">Currently serving Mumbai and nearby areas</p>
             </div>
-        </section>
 
-        <section class="section" id="categories">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="tagline">EXPLORE SERVICES</p>
-                    <h2>Popular Service Categories</h2>
-                    <p>Find professionals for all your home and property needs.</p>
-                </div>
-
-                <div class="category-grid" id="categoryGrid">
-                    <button class="category-card" data-category="Interior Designers">🏠<span>Interior Designers</span></button>
-                    <button class="category-card" data-category="Architects">📐<span>Architects</span></button>
-                    <button class="category-card" data-category="Civil Contractors">🏗️<span>Civil Contractors</span></button>
-                    <button class="category-card" data-category="Modular Kitchen & Furniture">🪑<span>Modular Kitchen & Furniture</span></button>
-                    <button class="category-card" data-category="Electricians">💡<span>Electricians</span></button>
-                    <button class="category-card" data-category="Plumbers">🔧<span>Plumbers</span></button>
-                    <button class="category-card" data-category="Waterproofing">🏢<span>Waterproofing</span></button>
-                    <button class="category-card" data-category="Painting Contractors">🎨<span>Painting Contractors</span></button>
-                    <button class="category-card" data-category="CCTV & Security">📹<span>CCTV & Security</span></button>
-                    <button class="category-card" data-category="AC & Appliance Repair">❄️<span>AC & Appliance Repair</span></button>
-                    <button class="category-card" data-category="Cleaning & Pest Control">🧹<span>Cleaning & Pest Control</span></button>
-                    <button class="category-card" data-category="Solar Panel Installers">☀️<span>Solar Panel Installers</span></button>
-                </div>
-            </div>
-        </section>
-
-        <section class="section listings-section" id="listings">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="tagline">LOCAL PROFESSIONALS</p>
-                    <h2>Find Home Service Providers</h2>
-                    <p>Explore service providers listed in our directory.</p>
-                </div>
-
-                <div class="listing-controls">
-                    <select id="categoryFilter">
-                        <option value="">All Categories</option>
-                        <option>Interior Designers</option>
-                        <option>Architects</option>
-                        <option>Civil Contractors</option>
-                        <option>Modular Kitchen & Furniture</option>
-                        <option>Electricians</option>
-                        <option>Plumbers</option>
-                        <option>Waterproofing</option>
-                        <option>Painting Contractors</option>
-                        <option>CCTV & Security</option>
-                        <option>AC & Appliance Repair</option>
-                        <option>Cleaning & Pest Control</option>
-                        <option>Solar Panel Installers</option>
-                    </select>
-
-                    <select id="sortFilter">
-                        <option value="default">Sort: Default</option>
-                        <option value="name">Name: A to Z</option>
-                    </select>
-                </div>
-
-                <div class="listing-grid" id="listingGrid">
-                    <div class="empty-state">
-                        <h3>Welcome to HomePro Mumbai</h3>
-                        <p>Business listings will appear here as they are added.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section about-section" id="about">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="tagline">ABOUT HOMEPRO</p>
-                    <h2>Your Local Home Service Directory</h2>
-                    <p>
-                        HomePro Mumbai helps people discover local professionals
-                        for home improvement, construction, repair and maintenance.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section contact-section" id="contact">
-            <div class="container contact-box">
-                <h2>Are You a Home Service Professional?</h2>
-                <p>Get your business listed on HomePro Mumbai and reach more local customers.</p>
-                <a href="mailto:your-email@example.com" class="contact-button">
-                    Contact Us to List Your Business
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <h2>HomePro Mumbai</h2>
-            <p>Connecting Mumbai with local home and property professionals.</p>
-            <p>© 2026 HomePro Mumbai. All rights reserved.</p>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+    </div>
+</section>
+
+<!-- WHY HOMEPRO -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="tagline">WHY HOMEPRO MUMBAI</p>
+            <h2>Your Local Home Service Directory</h2>
+            <p>
+                HomePro helps customers discover home and property
+                service providers in their local area.
+            </p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="listing-card">
+                <h3>📍 Local Discovery</h3>
+                <p>Explore service professionals in Mumbai and nearby areas.</p>
+            </div>
+
+            <div class="listing-card">
+                <h3>🔎 Easy Search</h3>
+                <p>Find businesses by name and service category.</p>
+            </div>
+
+            <div class="listing-card">
+                <h3>📞 Direct Contact</h3>
+                <p>Contact listed businesses directly using their available details.</p>
+            </div>
+
+            <div class="listing-card">
+                <h3>🏢 Business Directory</h3>
+                <p>Discover local professionals across multiple service segments.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BUSINESS OWNER CONTACT -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+
+        <h2>Grow Your Business with HomePro</h2>
+
+        <p>
+            Are you an interior designer, contractor, electrician,
+            plumber or home service professional?
+        </p>
+
+        <p>
+            Get your business listed in the HomePro Mumbai directory.
+        </p>
+
+        <a
+            href="mailto:your-email@example.com?subject=HomePro%20Business%20Listing"
+            class="contact-button"
+        >
+            Enquire About Business Listing
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <h2>Home<span style="color:#ef8b28;">Pro</span> Mumbai</h2>
+
+        <p>Home & Property Services Directory</p>
+
+        <p>
+            Connecting customers with local home service professionals.
+        </p>
+
+        <p>© 2026 HomePro Mumbai. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+    
+<!-- JAVASCRIPT -->
+<script>
+
+// Business data will be added here category-wise later.
+// Do not use unverified business information.
+
+const businesses = [];
+
+// HTML elements
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
+const listingGrid = document.getElementById("listingGrid");
+
+let selectedCategory = "";
+
+// Display business listings
+function displayBusinesses() {
+
+    const searchText = searchInput.value.trim().toLowerCase();
+    const selectedFilter = categoryFilter.value;
+
+    let filteredBusinesses = businesses.filter(function(business) {
+
+        const matchesSearch =
+            business.name.toLowerCase().includes(searchText) ||
+            business.category.toLowerCase().includes(searchText) ||
+            business.city.toLowerCase().includes(searchText) ||
+            business.area.toLowerCase().includes(searchText);
+
+        const matchesCategory =
+            !selectedFilter || business.category === selectedFilter;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (sortFilter.value === "name") {
+        filteredBusinesses.sort(function(a, b) {
+            return a.name.localeCompare(b.name);
+        });
+    }
+
+    listingGrid.innerHTML = "";
+
+    if (filteredBusinesses.length === 0) {
+        listingGrid.innerHTML = `
+            <div class="empty-state">
+                <h3>No Business Listings Found</h3>
+                <p>
+                    We are currently building our directory.
+                    Please check again as new businesses are added.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    filteredBusinesses.forEach(function(business) {
+
+        const card = document.createElement("div");
+        card.className = "listing-card";
+
+        const title = document.createElement("h3");
+        title.textContent = business.name;
+
+        const category = document.createElement("p");
+        category.className = "category-label";
+        category.textContent = business.category;
+
+        const area = document.createElement("p");
+        area.textContent = "📍 " + business.area + ", " + business.city;
+
+        const description = document.createElement("p");
+        description.textContent = business.description;
+
+        const actions = document.createElement("div");
+        actions.className = "listing-actions";
+
+        if (business.phone) {
+            const call = document.createElement("a");
+            call.className = "call-link";
+            call.href = "tel:" + business.phone;
+            call.textContent = "Call Now";
+            actions.appendChild(call);
+        }
+
+        if (business.mapUrl) {
+            const map = document.createElement("a");
+            map.className = "map-link";
+            map.href = business.mapUrl;
+            map.target = "_blank";
+            map.rel = "noopener noreferrer";
+            map.textContent = "View Map";
+            actions.appendChild(map);
+        }
+
+        card.appendChild(title);
+        card.appendChild(category);
+        card.appendChild(area);
+        card.appendChild(description);
+        card.appendChild(actions);
+
+        listingGrid.appendChild(card);
+    });
+}
+
+// Search button
+searchButton.addEventListener("click", function() {
+    displayBusinesses();
+    document.getElementById("listings").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+// Search when Enter is pressed
+searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        displayBusinesses();
+        document.getElementById("listings").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+});
+
+// Live search
+searchInput.addEventListener("input", displayBusinesses);
+
+// Category dropdown filter
+categoryFilter.addEventListener("change", displayBusinesses);
+
+// Category card click
+document.querySelectorAll(".category-card").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const category = button.dataset.category;
+
+        categoryFilter.value = category;
+        searchInput.value = "";
+
+        displayBusinesses();
+
+        document.getElementById("listings").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+
+});
+
+// Sorting
+sortFilter.addEventListener("change", displayBusinesses);
+
+// Initial display
+displayBusinesses();
+
+</script>
+
 </body>
 </html>
+
+
+
+    
